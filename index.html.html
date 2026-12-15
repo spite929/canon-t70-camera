@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<title>Canon T70 Field Guide 2.0</title>
+<style>
+:root{--bg:#f4f3ed;--card:#fffefa;--ink:#202a24;--muted:#657068;--green:#294c3b;--line:#d9ded6;--gold:#b78a45;--warn:#fff0d6;--bad:#fbe4df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:#fff;padding:26px 18px 24px}header .eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#c7d6ca;font-weight:700}h1{font:500 34px/1.05 Georgia,serif;margin:8px 0}header p{margin:8px 0 0;color:#e1e9e2;max-width:650px}
+main{max-width:1100px;margin:18px auto;padding:0 14px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:16px;align-items:start}
+.panel,.result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #1c2a2310}
+h2{font:600 21px Georgia,serif;margin:0 0 14px}h3{font-size:15px;margin:17px 0 8px;color:var(--green)}
+.field{margin:12px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #bfc8bd;border-radius:9px;padding:11px 12px;width:100%;min-height:46px}
+input[type=checkbox],input[type=radio]{width:19px;height:19px;min-height:0;accent-color:var(--green);margin:0 8px 0 0;vertical-align:middle}
+.check{display:flex;align-items:center;gap:7px;font-size:14px;margin:8px 0}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+button{font:650 14px inherit;border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:white;min-height:44px;cursor:pointer}
+button.secondary{background:#e9eee8;color:var(--green);border:1px solid var(--line)}
+button:active{transform:translateY(1px)}
+.segment{display:flex;flex-wrap:wrap;gap:7px}.segment label{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0;background:#fff;font-weight:500}
+.result{background:#192820;color:#fff;position:sticky;top:10px}.result h2{color:#fff}.result .muted{color:#c4d1c6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.stat{padding:12px;border-radius:11px;background:#ffffff12;border:1px solid #ffffff20}.stat small{display:block;color:#c5d0c7;text-transform:uppercase;letter-spacing:.09em;font-size:10px}.stat strong{display:block;font:600 27px Georgia,serif;margin-top:3px}
+.alert{padding:11px 12px;border-radius:9px;background:#ffffff12;margin:10px 0;font-size:13px}.alert.warn{background:#5a421f;color:#fff0d5}.alert.bad{background:#63352e;color:#ffe9e4}.alert.good{background:#294a38;color:#e4f4e8}
+ul{padding-left:19px}li{margin:6px 0}.hidden{display:none!important}.smallcaps{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#bdcbbf;font-weight:700}
+details{border-top:1px solid #ffffff2a;padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:650}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static}.row{grid-template-columns:1fr 1fr}header{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">35mm film companion · version 2.0</div><h1>Canon T70<br>Field Guide</h1><p>A configurable exposure planner built around your actual lenses, film, subjects and shooting priorities. Your lens choice is never changed by a scene preset.</p></header>
+<main><div class="layout">
+<section>
+<div class="panel">
+<h2>1. Your camera and film</h2>
+<div class="field"><label for="lens">Lens you are using</label><select id="lens">
+<option value="50">Canon FD 50mm f/1.8</option><option value="vivitar">Vivitar 75–300mm f/4.5–5.6 Macro</option></select></div>
+<div class="field hidden" id="focalWrap"><label for="focal">Zoom focal length (mm)</label><input id="focal" type="number" min="75" max="300" step="5" value="200"><div class="hint">Enter any focal length from 75 to 300mm. The calculator estimates the maximum aperture across the zoom range.</div></div>
+<div class="row">
+<div class="field"><label for="filmIso">Film ISO / exposure index</label><select id="filmIso"><option>100</option><option>200</option><option selected>400</option><option>800</option><option>1600</option><option>3200</option></select></div>
+<div class="field"><label for="push">Lab processing</label><select id="push"><option value="0">Normal</option><option value="1">Push +1 stop</option><option value="2">Push +2 stops</option><option value="-1">Pull -1 stop</option><option value="-2">Pull -2 stops</option></select></div>
+</div>
+<div class="hint">Exposure index is the ISO you intend to shoot the film at. Tell the lab the selected push/pull instruction separately.</div>
+<div id="isoWarning" class="alert warn hidden"></div>
+</div>
+
+<div class="panel">
+<h2>2. What are you photographing?</h2>
+<div class="field"><label for="scene">Subject / movement</label><select id="scene">
+<option value="kids">Kids playing normally</option><option value="sports">Kids playing sports</option><option value="posed">Kids sitting or posing</option><option value="fast">Fast sports action</option><option value="portrait">Still portrait</option><option value="wildlife">Wildlife</option><option value="landscape">Landscape</option><option value="architecture">Architecture</option><option value="street">Street photography</option><option value="event">Indoor event</option></select></div>
+<div class="field"><label for="motion">Movement level</label><select id="motion">
+<option value="auto">Use scene starting point</option><option value="still">Still / nearly still</option><option value="slow">Slow movement</option><option value="moderate">Ordinary movement</option><option value="fast">Fast movement</option><option value="veryfast">Very fast / action</option></select></div>
+<div class="field"><label for="distance">Subject distance (feet)</label><input id="distance" type="number" min="1" max="10000" step="1" value="15"><div class="hint">Distance is used for framing context and flash-distance guidance where applicable. It does not determine ambient exposure.</div></div>
+<div class="field"><label>Lighting input</label><div class="segment">
+<label><input type="radio" name="lightMode" value="manual" checked>Choose lighting</label><label><input type="radio" name="lightMode" value="meter">Enter meter EV</label></div></div>
+<div id="lightSelectWrap" class="field"><label for="light">Available light</label><select id="light">
+<option value="4">Very dim indoor / evening</option><option value="5.5">Normal indoor lighting</option><option value="7">Bright indoor lighting</option><option value="8">Near a bright window</option><option value="9">Outdoor open shade</option><option value="10">Overcast daylight</option><option value="12">Bright daylight</option><option value="14">Direct sunlight</option><option value="11">Golden hour (approximate)</option><option value="3">Nighttime / very low light</option></select><div class="hint">These are approximate scene EV100 starting points, not meter readings. The camera's through-the-lens meter should take priority.</div></div>
+<div id="meterWrap" class="field hidden"><label for="meterEv">Meter reading EV at ISO 100</label><input id="meterEv" type="number" min="-2" max="20" step="0.1" value="8"><div class="hint">Enter an EV100 reading from a separate meter. If your meter displays EV at a different ISO, convert it to EV100 first.</div></div>
+</div>
+
+<div class="panel">
+<h2>3. Shutter-speed control</h2>
+<div class="field"><label for="shutterMode">How should the calculator choose shutter speed?</label><select id="shutterMode"><option value="auto">Automatic recommendation</option><option value="min">Minimum speed (do not go slower than this)</option><option value="max">Maximum speed (do not go faster than this)</option><option value="lock">Lock a specific speed</option></select></div>
+<div class="row">
+<div class="field" id="minWrap"><label for="minSpeed">Minimum speed</label><select id="minSpeed"><option>1/30</option><option>1/60</option><option>1/125</option><option selected>1/250</option><option>1/500</option><option>1/1000</option></select></div>
+<div class="field" id="maxWrap"><label for="maxSpeed">Maximum speed</label><select id="maxSpeed"><option>1/60</option><option>1/125</option><option>1/250</option><option>1/500</option><option selected>1/1000</option></select></div>
+</div>
+<div class="field hidden" id="lockWrap"><label for="lockSpeed">Locked shutter speed</label><select id="lockSpeed"><option>1/30</option><option>1/60</option><option>1/125</option><option>1/250</option><option selected>1/500</option><option>1/1000</option></select></div>
+<div class="hint">The T70's standard manual speeds are 1/1000, 1/500, 1/250, 1/125, 1/60, 1/30, 1/15, 1/8, 1/4, 1/2, 1 sec and B. The calculator rounds recommendations to these available settings.</div>
+</div>
+
+<div class="panel">
+<h2>4. What matters most in this photograph?</h2>
+<div class="hint">Choose a priority. The algorithm uses the selected priority to influence the recommended shutter and aperture trade-off. You can change it for every shot.</div>
+<div class="field"><label for="priority">Primary priority</label><select id="priority"><option value="freeze">Freeze motion</option><option value="sharp">Maximum sharpness</option><option value="balance" selected>Balance everything</option><option value="blur">Blurred background / shallow depth of field</option><option value="depth">Maximum depth of field</option></select></div>
+<div class="field"><label for="apertureOverride">Aperture preference</label><select id="apertureOverride"><option value="auto">Let the calculator choose the aperture</option><option value="wide">Use the widest available aperture</option><option value="f4">Prefer f/4</option><option value="f56">Prefer f/5.6</option><option value="f8">Prefer f/8</option><option value="f11">Prefer f/11</option><option value="manual">Enter a target aperture</option></select></div>
+<div class="field hidden" id="manualApertureWrap"><label for="manualAperture">Target aperture (f-number)</label><input id="manualAperture" type="number" min="1.2" max="32" step="0.1" value="4"></div>
+</div>
+
+<div class="panel">
+<h2>5. Flash</h2>
+<div class="field"><label for="flashMode">Flash use</label><select id="flashMode"><option value="ambient">Natural light only</option><option value="277t">Canon Speedlite 277T</option><option value="either">Show natural light and flash alternatives</option></select></div>
+<div class="hint">The Canon T70 manual lists the 277T as a dedicated flash. With the 277T, the camera automatically switches to its 1/90 sec flash-sync speed. Flash mode is handled separately from ambient-light shutter recommendations.</div>
+</div>
+
+<div class="panel">
+<h2>6. Advanced controls</h2>
+<div class="row">
+<div class="field"><label for="metering">Metering guidance</label><select id="metering"><option value="center">Center-weighted average</option><option value="partial">Partial metering for backlit / contrasty scenes</option><option value="both">Explain both choices</option></select></div>
+<div class="field"><label for="cameraMode">Camera mode guidance</label><select id="cameraMode"><option value="tv">Shutter-priority AE</option><option value="program">Program AE</option><option value="manual">Manual exposure</option></select></div>
+</div>
+<div class="field"><label for="overrideNote">Manual override / special instruction (optional)</label><textarea id="overrideNote" rows="2" placeholder="e.g. I want at least 1/500 even if the aperture warning says exposure may be low."></textarea></div>
+<div class="actions"><button type="button" class="secondary" id="resetBtn">Reset settings</button><button type="button" id="copyBtn">Copy shooting recipe</button></div>
+</div>
+</section>
+
+<aside>
+<div class="result" aria-live="polite">
+<div class="smallcaps">Your shooting recipe</div><h2 id="resultTitle">Kids playing normally</h2>
+<div class="muted" id="lensLine">Canon FD 50mm f/1.8 · ISO 400</div>
+<div class="stats">
+<div class="stat"><small>Recommended shutter</small><strong id="outShutter">1/500</strong></div>
+<div class="stat"><small>Estimated aperture</small><strong id="outAperture">f/—</strong></div>
+<div class="stat"><small>Exposure index</small><strong id="outIso">400</strong></div>
+<div class="stat"><small>Focal length</small><strong id="outFocal">50mm</strong></div>
+</div>
+<div id="status" class="alert good">Adjust your scene and lighting to calculate a recommendation.</div>
+<p id="why" class="muted">The recommendation will explain the shutter-speed choice and exposure trade-off.</p>
+<h3 style="color:#dce8df">Camera setup</h3><ol id="steps" class="muted"><li>Select your scene and lighting.</li><li>Confirm the exposure using the T70's meter.</li></ol>
+<div id="flashAdvice" class="alert hidden"></div>
+<details><summary>Technical calculation and limitations</summary><div id="technical" class="muted"></div></details>
+<details><summary>Exposure warnings</summary><ul id="warnings" class="muted"></ul></details>
+</div>
+</aside>
+</div></main>
+<footer>Canon T70 Field Guide 2.0 · Exposure suggestions are starting points. Confirm exposure with the camera's meter and inspect the lens/flash instructions. This calculator does not control the camera.</footer>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const speeds=[1/30,1/60,1/125,1/250,1/500,1/1000];
+const speedText={0.033333:"1/30",0.016667:"1/60",0.008:"1/125",0.004:"1/250",0.002:"1/500",0.001:"1/1000"};
+const sceneData={
+ kids:{name:"Kids playing normally",speed:500,move:"ordinary movement"},
+ sports:{name:"Kids playing sports",speed:1000,move:"sports movement"},
+ posed:{name:"Kids sitting or posing",speed:125,move:"mostly still"},
+ fast:{name:"Fast sports action",speed:1000,move:"very fast action"},
+ portrait:{name:"Still portrait",speed:125,move:"still subject"},
+ wildlife:{name:"Wildlife",speed:500,move:"variable movement"},
+ landscape:{name:"Landscape",speed:125,move:"still subject"},
+ architecture:{name:"Architecture",speed:125,move:"still subject"},
+ street:{name:"Street photography",speed:250,move:"unpredictable movement"},
+ event:{name:"Indoor event",speed:250,move:"variable movement"}
+};
+const evLabels={"4":"Very dim indoor / evening","5.5":"Normal indoor lighting","7":"Bright indoor lighting","8":"Near a bright window","9":"Outdoor open shade","10":"Overcast daylight","12":"Bright daylight","14":"Direct sunlight","11":"Golden hour (approximate)","3":"Nighttime / very low light"};
+const log2=x=>Math.log(x)/Math.LN2;
+function selectedSpeed(text){return 1/Number(text.split("/")[1]);}
+function labelSpeed(s){return "1/"+Math.round(1/s);}
+function nearestSpeed(s){return speeds.reduce((a,b)=>Math.abs(b-s)<Math.abs(a-s)?b:a,speeds[0]);}
+function roundUpSpeed(s){return speeds.find(v=>v>=s-1e-10)||1/1000;}
+function apertureName(n){return "f/"+(Math.round(n*10)/10).toString().replace(".0","");}
+function sceneSpeed(){
+ const sc=sceneData[$("scene").value].speed, m=$("motion").value;
+ if(m==="still")return 125;if(m==="slow")return 250;if(m==="moderate")return 500;if(m==="fast")return 1000;if(m==="veryfast")return 1000;
+ return sc;
+}
+function calculate(){
+ const lens=$("lens").value, iso=Number($("filmIso").value), push=Number($("push").value), ei=iso;
+ let focal=50, maxA=1.8, lensName="Canon FD 50mm f/1.8";
+ if(lens==="vivitar"){
+  focal=Math.max(75,Math.min(300,Number($("focal").value)||200));
+  maxA=4.5+(focal-75)*(1.1/225);
+  lensName="Vivitar 75–300mm f/4.5–5.6 Macro";
+ }
+ $("focalWrap").classList.toggle("hidden",lens!=="vivitar");
+ const cameraIso=Math.min(1600,ei);
+ $("isoWarning").classList.toggle("hidden",ei<=1600);
+ $("isoWarning").textContent=ei>1600?"Important: the Canon T70's built-in ISO setting range tops out at ISO 1600. For ISO 3200 film, the calculator treats 3200 as the intended exposure index, but you cannot dial 3200 into the camera. Use the meter/manual-exposure guidance and verify the one-stop difference carefully.":"";
+ const scene=sceneData[$("scene").value], priority=$("priority").value;
+ let target=sceneSpeed();
+ if(priority==="freeze" && ["kids","sports","fast","wildlife","street","event"].includes($("scene").value)) target=Math.max(target,500);
+ if(priority==="sharp" && target>250) target=sceneSpeed();
+ if(priority==="depth" && !["sports","fast"].includes($("scene").value)) target=Math.min(target,250);
+ if(priority==="blur" && !["sports","fast"].includes($("scene").value)) target=Math.min(target,250);
+ const mode=$("shutterMode").value;
+ let shutter=1/target, constraint="";
+ if(mode==="lock"){shutter=selectedSpeed($("lockSpeed").value);constraint="Locked at "+$("lockSpeed").value+".";}
+ if(mode==="min"){const floor=selectedSpeed($("minSpeed").value);shutter=Math.min(shutter,floor);constraint="Minimum speed constraint: not slower than "+$("minSpeed").value+".";}
+ if(mode==="max"){const ceiling=selectedSpeed($("maxSpeed").value);shutter=Math.max(shutter,ceiling);constraint="Maximum speed constraint: not faster than "+$("maxSpeed").value+".";}
+ shutter=nearestSpeed(shutter);
+ let ev;
+ const meterMode=document.querySelector('input[name="lightMode"]:checked').value;
+ if(meterMode==="meter")ev=Number($("meterEv").value)||8;
+ else ev=Number($("light").value);
+ const evAtIso=ev+log2(ei/100);
+ const t=1/shutter;
+ const idealA=Math.sqrt(t*Math.pow(2,evAtIso));
+ let aperture=idealA;
+ const pref=$("apertureOverride").value;
+ if(pref==="wide")aperture=maxA;
+ if(pref==="f4")aperture=4;
+ if(pref==="f56")aperture=5.6;
+ if(pref==="f8")aperture=8;
+ if(pref==="f11")aperture=11;
+ if(pref==="manual")aperture=Math.max(1.2,Number($("manualAperture").value)||4);
+ const minA=maxA, maxAperture=22;
+ const clamped=Math.max(minA,Math.min(maxAperture,aperture));
+ const under=aperture>maxAperture, over=aperture<minA;
+ const shownA=clamped;
+ const actualEV=log2(shownA*shownA/t)-log2(ei/100);
+ const exposureDelta=actualEV-ev;
+ const flashMode=$("flashMode").value;
+ let finalShutter=shutter, flashText="";
+ if(flashMode==="277t" || flashMode==="either"){
+  flashText="With the Canon Speedlite 277T, use the dedicated flash setup. The T70 manual specifies automatic flash synchronization at 1/90 sec. The flash can operate in PROGRAM or F.NO.SET mode. Do not use the ambient-light shutter recommendation as the flash shutter speed.";
+ }
+ const warnings=[];
+ if(over)warnings.push("The calculated aperture is wider than this lens can provide at the selected focal length. Even at "+apertureName(minA)+", the exposure is approximately "+Math.abs(exposureDelta).toFixed(1)+" stop(s) short at the selected shutter speed.");
+ if(under)warnings.push("The calculated aperture is smaller than f/22. The exposure is approximately "+Math.abs(exposureDelta).toFixed(1)+" stop(s) brighter than the selected scene reading at f/22; choose a faster shutter or lower ISO if available.");
+ if(ei>1600)warnings.push("The T70's in-camera ISO range is specified as ISO 12–1600. ISO 3200 cannot be selected directly.");
+ if(Math.abs(exposureDelta)<=0.35)warnings.push("Estimated aperture is within the lens range for the selected shutter and scene EV. Confirm with the T70 meter.");
+ if(shutter===1/1000 && target>=1000)warnings.push("You are at the T70's fastest standard shutter speed, 1/1000 sec. Faster action may still show motion blur.");
+ if(focal>=200 && shutter>0 && 1/shutter<focal)warnings.push("Handheld telephoto stability: a shutter faster than roughly 1/focal-length is a useful starting point. Your movement-freezing target may need to be faster still.");
+ if(push!==0)warnings.push("Tell the lab to "+(push>0?"push":"pull")+" process by "+Math.abs(push)+" stop(s). This does not mean the film's box speed has changed; your selected exposure index is "+ei+".");
+ if(mode==="min"||mode==="max"||mode==="lock")warnings.push(constraint);
+ if($("overrideNote").value.trim())warnings.push("Your manual note: "+$("overrideNote").value.trim());
+ $("resultTitle").textContent=scene.name;
+ $("lensLine").textContent=lensName+" · ISO "+ei+(push!==0?" · "+(push>0?"Push +":"Pull ")+Math.abs(push):"");
+ $("outShutter").textContent=flashMode==="277t"?"1/90":labelSpeed(shutter);
+ $("outAperture").textContent=flashMode==="277t"?"Auto*":apertureName(shownA);
+ $("outIso").textContent=ei;
+ $("outFocal").textContent=focal+"mm";
+ const status=$("status");
+ status.className="alert "+(over||under?"warn":"good");
+ status.textContent=over?"Exposure warning: lens aperture limit reached.":under?"Exposure warning: aperture range cannot match the estimate.":"Starting estimate calculated. Confirm with the T70's meter.";
+ $("why").textContent=(flashMode==="277t"?"277T flash selected: the T70 uses its dedicated 1/90 sec flash synchronization. The 277T PROGRAM mode controls flash aperture; see the flash instructions. ":"Scene starting point: "+labelSpeed(1/scene.speed)+" for "+scene.move+". Your priority is "+$("priority").selectedOptions[0].text.toLowerCase()+". "+(constraint?constraint:"No shutter lock or speed limit applied.")+" The estimated light level is EV100 "+ev.toFixed(1)+".");
+ const steps=[];
+ steps.push("Use "+lensName+" at "+focal+"mm. The calculator never changes your selected lens automatically.");
+ steps.push("Set the T70 to "+$("cameraMode").selectedOptions[0].text+". For shutter-priority AE, select "+labelSpeed(shutter)+" and let the camera choose the aperture.");
+ steps.push("Use the camera's meter / exposure display to confirm the scene. The estimated aperture target is "+apertureName(shownA)+".");
+ if(flashMode==="277t")steps.push("For the 277T, follow the T70 manual: dedicated flash synchronization is 1/90 sec. In PROGRAM mode the flash controls the aperture automatically; do not treat the ambient aperture estimate as the flash aperture.");
+ steps.push("For a moving subject, keep the shutter at or faster than your chosen movement target when light allows. If the meter warns of underexposure, add light, use faster film, or consciously accept the exposure trade-off.");
+ if(ei>1600)steps.push("Because ISO 3200 is above the T70's ISO dial range, do not assume the camera is metering at 3200. Apply the correct one-stop adjustment in your exposure method and verify with a meter.");
+ if(push!==0)steps.push("Tell the lab: "+(push>0?"push":"pull")+" "+Math.abs(push)+" stop(s).");
+ if($("cameraMode").value==="manual")steps.push("In Manual mode, use the suggested shutter and aperture as a starting combination, then confirm using the T70 meter.");
+ if($("cameraMode").value==="program")steps.push("In Program AE, the camera chooses shutter and aperture. The displayed recipe is guidance, not a guarantee that Program AE will use this exact pair.");
+ $("steps").innerHTML=steps.map(s=>"<li>"+s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+"</li>").join("");
+ $("warnings").innerHTML=warnings.length?warnings.map(w=>"<li>"+w.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+"</li>").join(""):"<li>No additional warnings from the current estimates.</li>";
+ $("flashAdvice").classList.toggle("hidden",!flashText||flashMode==="ambient");
+ $("flashAdvice").textContent=flashMode==="either"?"Flash alternative: "+flashText:flashText;
+ $("technical").innerHTML="Exposure estimate uses EV100 "+ev.toFixed(1)+" and exposure index ISO "+ei+". At "+labelSpeed(shutter)+", the calculated aperture is "+apertureName(idealA)+". Lens maximum aperture at the selected focal length is approximately "+apertureName(minA)+". Exposure difference after respecting lens aperture limits: "+exposureDelta.toFixed(2)+" EV. This is a planning estimate, not a substitute for the camera's TTL meter.";
+ window.currentRecipe=`Canon T70 Field Guide 2.0\nScene: ${scene.name}\nLens: ${lensName}\nFocal length: ${focal}mm\nFilm exposure index: ISO ${ei}\nProcessing: ${push===0?"Normal":(push>0?"Push +":"Pull ")+Math.abs(push)+" stop(s)"}\nLighting: EV100 ${ev}\nShutter starting point: ${labelSpeed(shutter)}\nAperture target: ${apertureName(shownA)}\nPriority: ${$("priority").selectedOptions[0].text}\n${warnings.join("\n")}\nFlash: ${flashMode==="ambient"?"Natural light":flashMode==="277t"?"Canon Speedlite 277T":"Natural light or Canon Speedlite 277T"}\n${flashText}`;
+}
+function refreshVisibility(){
+ $("lockWrap").classList.toggle("hidden",$("shutterMode").value!=="lock");
+ $("minWrap").classList.toggle("hidden",$("shutterMode").value!=="min");
+ $("maxWrap").classList.toggle("hidden",$("shutterMode").value!=="max");
+ $("manualApertureWrap").classList.toggle("hidden",$("apertureOverride").value!=="manual");
+ const meter=document.querySelector('input[name="lightMode"]:checked').value==="meter";
+ $("meterWrap").classList.toggle("hidden",!meter);$("lightSelectWrap").classList.toggle("hidden",meter);
+}
+function update(){refreshVisibility();calculate();}
+document.querySelectorAll("input,select,textarea").forEach(el=>{el.addEventListener("input",update);el.addEventListener("change",update);});
+$("resetBtn").addEventListener("click",()=>{ $("lens").value="50";$("focal").value="200";$("filmIso").value="400";$("push").value="0";$("scene").value="kids";$("motion").value="auto";$("distance").value="15";document.querySelector('input[name="lightMode"][value="manual"]').checked=true;$("light").value="5.5";$("meterEv").value="8";$("shutterMode").value="auto";$("minSpeed").value="1/250";$("maxSpeed").value="1/1000";$("lockSpeed").value="1/500";$("priority").value="balance";$("apertureOverride").value="auto";$("manualAperture").value="4";$("flashMode").value="ambient";$("metering").value="center";$("cameraMode").value="tv";$("overrideNote").value="";update();});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.currentRecipe);$("copyBtn").textContent="Copied";setTimeout(()=>$("copyBtn").textContent="Copy shooting recipe",1400);}catch(e){$("copyBtn").textContent="Copy unavailable";}});
+update();
+})();
+</script>
+</body></html>
